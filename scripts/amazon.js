@@ -36,7 +36,7 @@ products.forEach((product)=>{
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class="js-quantity-selector-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -77,6 +77,7 @@ products.forEach((product)=>{
       buttonElem.addEventListener('click',()=>{
         //function to add clicked product to cart array
 
+
         //data attribute of each button is accessed to identify the id of the product to be added in the cart
         const productId = buttonElem.dataset.productId;
 
@@ -90,9 +91,16 @@ products.forEach((product)=>{
           }
         })
 
-        //if matchingiItem === true, this block is exected , and quantity of the existing product is increased
+        //if matchingiItem === true, this block is exected , and quantity of the existing product is increased as selected by user
+
+        //getting the Quantity of the product selected by user
+        const quantitySelectorElem = document.querySelector(`.js-quantity-selector-${productId}`);
+
+        const quantitySelected = Number(quantitySelectorElem.value);
+
+        //updating the cartQuantity with the quantity of products selected by user
         if(matchingItem){
-          matchingItem.quantity += 1;
+          matchingItem.quantity += quantitySelected;
         } 
         else{
           //adding new product object containing product id and quantity into the cart 
