@@ -57,13 +57,52 @@ products.forEach((product)=>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart-button" 
+          data-product-id = "${product.id}">
             Add to Cart
           </button>
         </div>
   `
+  //data Attribute of html is used for adding correct products to cart 
 }
 )
 
   //target the product grid and change its html through javascript
   document.querySelector('.js-products-grid').innerHTML = productsHtml;
+
+  //adding event listener to add to cart buttons
+  //targeting all add to cart buttons
+  document.querySelectorAll('.js-add-to-cart-button').
+    forEach((buttonElem)=>{
+      buttonElem.addEventListener('click',()=>{
+        //function to add clicked product to cart array
+
+        //data attribute of each button is accessed to identify the id of the product to be added in the cart
+        const productId = buttonElem.dataset.productId;
+
+        //if a product already exists in the cart
+        let matchingItem;
+
+        //comparing productId of the clicked product to the productId of products inside the cart, the matching product is stored inside matchingItem
+        cart.forEach((item)=>{
+          if(productId === item.productId){
+            matchingItem = item;
+          }
+        })
+
+        //if matchingiItem === true, this block is exected , and quantity of the existing product is increased
+        if(matchingItem){
+          matchingItem.quantity += 1;
+        } 
+        else{
+          //adding new product object containing product id and quantity into the cart 
+        cart.push({
+          productId : productId,
+          quantity : 1
+        });
+        }
+        //we switched from productname to productid , because multiple products can have the same name  
+
+        console.log(cart);
+      })
+    })
