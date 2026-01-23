@@ -109,7 +109,7 @@ products.forEach((product)=>{
           cartQuantity += item.quantity;
         });
 
-        //update the display
+        //update the display of cartQuantity on header
         const cartQuantityDisplayElem = document.querySelector('.js-cart-quantity-display');
 
         cartQuantityDisplayElem.innerHTML = cartQuantity;
