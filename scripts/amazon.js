@@ -103,6 +103,15 @@ products.forEach((product)=>{
         }
         //we switched from productname to productid , because multiple products can have the same name  
 
-        console.log(cart);
-      })
+        //calculating the total quantity of the cart to update the cart display
+        let cartQuantity = 0;
+        cart.forEach((item)=>{
+          cartQuantity += item.quantity;
+        });
+
+        //update the display
+        const cartQuantityDisplayElem = document.querySelector('.js-cart-quantity-display');
+
+        cartQuantityDisplayElem.innerHTML = cartQuantity;
+      });
     })
