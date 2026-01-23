@@ -1,5 +1,23 @@
 const products = [
   {
+    id:'id1',
+    image: 'images/products/2-stiga-bat.jpg',
+    name: 'STIGA Table Tennis Hexagon Racquet CyberShape Carbon CWT Trulus Edition',
+    rating: {
+      stars:5.0,
+      count:19227
+    },
+    priceCents: 30481
+  }, {
+    id:'id2',
+    image: "images/products/1-barca.jpg",
+    name: 'Nike FC Barcelona Match Fourth Shirt',
+    rating: {
+      stars:5.0,
+      count:3
+    },
+    priceCents: 8708
+  }, {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
     name: "Black and Gray Athletic Cotton Socks - 6 Pairs",

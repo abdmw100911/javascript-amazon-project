@@ -106,7 +106,7 @@ products.forEach((product)=>{
           //adding new product object containing product id and quantity into the cart 
         cart.push({
           productId : productId,
-          quantity : 1
+          quantity : quantitySelected
         });
         }
         //we switched from productname to productid , because multiple products can have the same name  
