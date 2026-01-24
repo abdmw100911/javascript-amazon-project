@@ -70,6 +70,9 @@ products.forEach((product)=>{
   //target the product grid and change its html through javascript
   document.querySelector('.js-products-grid').innerHTML = productsHtml;
 
+  // stores the timeoutId of the previous click , so previous timeout can be deleted before making a new one
+  let timeoutId;
+
   //adding event listener to add to cart buttons
   //targeting all add to cart buttons
   document.querySelectorAll('.js-add-to-cart-button').
@@ -125,5 +128,10 @@ products.forEach((product)=>{
         const addedToCartElem = document
           .querySelector(`.js-added-to-cart-${productId}`);
         addedToCartElem.classList.add('added-to-cart-a');
+
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(()=>{
+          addedToCartElem.classList.remove('added-to-cart-a');
+        },2000);
       });
     })
