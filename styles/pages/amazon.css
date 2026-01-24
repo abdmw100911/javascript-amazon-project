@@ -142,10 +142,12 @@
      be invisible. Use JavaScript to change the
      opacity and make it visible. */
   opacity: 0;
+  transition: opacity 0.5s;
 }
 
 .added-to-cart-a{
   opacity: 1;
+  transition: opacity 0.5s;
 }
 
 .added-to-cart img {
