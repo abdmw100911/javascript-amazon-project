@@ -1,3 +1,4 @@
+//saving and exporting to amazon.js the list or products inside an array, where each product is stored as an object having various properties
 export const products = [
   {
     id:'id1',
