@@ -3,6 +3,9 @@
 2. generate the html through the data 
 3. make it interactive */
 
+//importing cart variable from cart.js
+import {cart} from '../data/cart.js';
+
 //saving the list or products inside an array, where each product is stored as an object having various properties
 
 //products array is used from products.js inside the data folder
