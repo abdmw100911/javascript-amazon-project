@@ -6,6 +6,9 @@
 //importing cart variable from cart.js
 import {cart} from '../data/cart.js';
 
+//importing products from product.js
+import { products } from '../data/products.js';
+
 //saving the list or products inside an array, where each product is stored as an object having various properties
 
 //products array is used from products.js inside the data folder
