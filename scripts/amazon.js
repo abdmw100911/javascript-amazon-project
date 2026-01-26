@@ -12,6 +12,9 @@ import { products } from '../data/products.js';
 //to convert cents to dollars with 2 decimal places
 import { formatCurrency } from './utils/money.js';
 
+//to reflect the cart items on the header , when the page loads
+displayCart();
+
 //products array is used from products.js inside the data folder
 
 //variable that will store html of all the products
