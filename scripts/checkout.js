@@ -1,4 +1,4 @@
-import { cart } from '../data/cart.js';
+import { cart, removeFromCart } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -18,7 +18,7 @@ cart.forEach((cartItem)=>{
     return; // skip this cart item
   } 
     cartSummaryHtml += `
-          <div class="cart-item-container">
+          <div class="cart-item-container js-cart-item-container-${cartItem.productId}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -41,7 +41,7 @@ cart.forEach((cartItem)=>{
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary">
+                  <span class="delete-quantity-link link-primary js-delete-link" data-del-product-id = ${cartItem.productId}>
                     Delete
                   </span>
                 </div>
@@ -97,3 +97,24 @@ cart.forEach((cartItem)=>{
 });
 
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHtml;
+
+//making the delete button interactive
+//this is done by targeting all the cart item container's delete link
+//and then adding a eventlistener of click to them
+document.querySelectorAll('.js-delete-link')
+  .forEach((deleteLinkElem)=>{
+    deleteLinkElem.addEventListener('click',()=>{
+      //to identity product we added a data attribute (product id ) to each cart item's delete link
+      //accessing the product id
+      const delProductId = deleteLinkElem.dataset.delProductId;
+      //to delete the item from the cart container we have to do 2 steps 
+      //1. delete the item from cart array
+      removeFromCart(delProductId);
+
+      //2. update the html
+      //add productid to the cart-item-container's, so that they can be targeted in js
+
+      document.querySelector(`.js-cart-item-container-${delProductId}`).remove();
+
+    })
+})

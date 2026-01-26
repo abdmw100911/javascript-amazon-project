@@ -1,4 +1,4 @@
-export const cart = [{
+export let cart = [{
   productId:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
   quantity:2
 }, {
@@ -37,4 +37,14 @@ export function addToCart(productId){
       });
     }
     //we switched from productname to productid , because multiple products can have the same name
+  }
+
+  //function to remove item from cart
+  //used when 'delete' is clicked in cart summary part
+  export function removeFromCart(delProductId){
+    cart = cart.filter((cartItem)=>{
+      //if this condition is true, the cartitem is stored in cart
+      //this filters out the product to be deleted
+      return cartItem.productId != delProductId;
+    });
   }
