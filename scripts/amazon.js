@@ -9,6 +9,9 @@ import {cart,addToCart} from '../data/cart.js';
 //importing products from product.js
 import { products } from '../data/products.js';
 
+//to convert cents to dollars with 2 decimal places
+import { formatCurrency } from './utils/money.js';
+
 //products array is used from products.js inside the data folder
 
 //variable that will store html of all the products
@@ -36,7 +39,7 @@ products.forEach((product)=>{
           </div>
 
           <div class="product-price">
-            $${(product.priceCents/100).toFixed(2)}
+            $${formatCurrency(product.priceCents)}
           </div>
 
           <div class="product-quantity-container">
