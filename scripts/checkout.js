@@ -1,6 +1,8 @@
-import { cart, removeFromCart } from '../data/cart.js';
+import { calcCartQuantity, cart, removeFromCart } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
+
+displayCheckoutHeader();
 
 let cartSummaryHtml = '';
 
@@ -116,5 +118,13 @@ document.querySelectorAll('.js-delete-link')
 
       document.querySelector(`.js-cart-item-container-${delProductId}`).remove();
 
-    })
-})
+      //update the checkout items display on the header
+      displayCheckoutHeader();
+    });
+});
+
+function displayCheckoutHeader(){
+  //update the checkout items display on the header
+  document.querySelector('.js-checkout-items').innerHTML = calcCartQuantity();
+}
+

@@ -52,3 +52,12 @@ export function addToCart(productId){
     //save changes to local storage
     saveToStorage();
   }
+
+  export function calcCartQuantity(){
+    //calculating the total quantity of the cart to update the cart display
+    let cartQuantity = 0;
+    cart.forEach((item)=>{
+      cartQuantity += item.quantity;
+    });
+    return cartQuantity;
+  }

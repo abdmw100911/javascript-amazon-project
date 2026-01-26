@@ -4,7 +4,7 @@
 3. make it interactive */
 
 //importing cart variable from cart.js
-import {cart,addToCart} from '../data/cart.js';
+import {cart,addToCart, calcCartQuantity} from '../data/cart.js';
 
 //importing products from product.js
 import { products } from '../data/products.js';
@@ -78,16 +78,10 @@ products.forEach((product)=>{
   document.querySelector('.js-products-grid').innerHTML = productsHtml;
 
   function displayCart(){
-    //calculating the total quantity of the cart to update the cart display
-    let cartQuantity = 0;
-    cart.forEach((item)=>{
-      cartQuantity += item.quantity;
-    });
-
     //update the display of cartQuantity on header
     const cartQuantityDisplayElem = document.querySelector('.js-cart-quantity-display');
 
-    cartQuantityDisplayElem.innerHTML = cartQuantity;
+    cartQuantityDisplayElem.innerHTML = calcCartQuantity();
   }
 
   // stores the timeoutId of the previous click , so previous timeout can be deleted before making a new one
