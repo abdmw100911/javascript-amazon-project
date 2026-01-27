@@ -61,3 +61,12 @@ export function addToCart(productId){
     });
     return cartQuantity;
   }
+
+  export function updateCartQuantity(productId, updatedQuantity){
+    cart.forEach((cartItem)=>{
+      if(cartItem.productId === productId){
+        cartItem.quantity = updatedQuantity;
+      }
+    });
+    saveToStorage();
+  }

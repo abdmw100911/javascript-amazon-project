@@ -1,4 +1,4 @@
-import { calcCartQuantity, cart, removeFromCart } from '../data/cart.js';
+import { calcCartQuantity, cart, removeFromCart, updateCartQuantity } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -38,10 +38,14 @@ cart.forEach((cartItem)=>{
                 </div>
                 <div class="product-quantity">
                   <span>
-                    Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                    Quantity: <span class="quantity-label js-quantity-label-${cartItem.productId}">${cartItem.quantity}</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <span class="update-quantity-link link-primary js-update-link" data-update-product-id = ${cartItem.productId}>
                     Update
+                  </span>
+                  <input class = "quantity-input js-quantity-input-${cartItem.productId}">
+                  <span class = "link-primary save-quantity-link js-save-link" data-save-link-product-id = ${cartItem.productId}>
+                    Save
                   </span>
                   <span class="delete-quantity-link link-primary js-delete-link" data-del-product-id = ${cartItem.productId}>
                     Delete
@@ -128,3 +132,34 @@ function displayCheckoutHeader(){
   document.querySelector('.js-checkout-items').innerHTML = calcCartQuantity();
 }
 
+//making the update link functional
+document.querySelectorAll('.js-update-link')
+  .forEach((updateLinkElem)=>{
+    updateLinkElem.addEventListener('click',()=>{
+
+      const updateProductId = updateLinkElem.dataset.updateProductId;
+      //when update is clicked
+      document.querySelector(`.js-cart-item-container-${updateProductId}`)
+        .classList.add('is-editing-quantity');
+    })
+  })
+
+//making the save link functional
+document.querySelectorAll('.js-save-link')
+  .forEach((saveLinkElem)=>{
+    saveLinkElem.addEventListener('click',()=>{
+
+      const saveLinkProductId = saveLinkElem.dataset.saveLinkProductId;
+
+      //when save is clicked, 'is-editing-quantity' class is removed, default update and quantity appear
+      document.querySelector(`.js-cart-item-container-${saveLinkProductId}`).classList.remove('is-editing-quantity');
+
+      const updatedQuantity = Number(document.querySelector(`.js-quantity-input-${saveLinkProductId}`).value);
+
+      updateCartQuantity(saveLinkProductId,updatedQuantity);
+
+      document.querySelector(`.js-quantity-label-${saveLinkProductId}`).innerText = updatedQuantity;
+
+      displayCheckoutHeader();
+    })
+})
